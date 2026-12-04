@@ -676,3 +676,58 @@ button { cursor: pointer; font: inherit; color: inherit; border: none; backgroun
   .menu-line-price { font-size: 1.2rem; }
   .menu-line-add { min-width: 4.4rem; margin-left: 0.3rem; }
 }
+
+/* ── Black bands ───────────────────────────────
+   The menu and footer sit on full-width black, like
+   a menu board. Still no boxes: just the page colour
+   changing, with gold-pale type and cream text.
+   ─────────────────────────────────────────────── */
+#menu {
+  max-width: none;
+  margin-top: clamp(4rem, 9vw, 6.5rem);
+  padding: clamp(4rem, 9vw, 6.5rem) var(--gutter);
+  background: var(--clr-dark);
+  color: var(--clr-bg);
+  --rule:      1px solid color-mix(in srgb, var(--clr-primary-pale) 50%, transparent);
+  --rule-soft: 1px solid color-mix(in srgb, var(--clr-primary-pale) 20%, transparent);
+}
+#menu > * { max-width: var(--page-w); margin-left: auto; margin-right: auto; }
+#menu .section-title-caps,
+#menu .menu-category-title,
+#menu .menu-group-title,
+#menu .menu-line-price,
+#menu .ornament { color: var(--clr-primary-pale); }
+#menu .menu-intro,
+#menu .menu-category-intro,
+#menu .menu-group-title span,
+#menu .menu-line-name small { color: color-mix(in srgb, var(--clr-bg) 68%, transparent); }
+#menu .menu-line-leader { border-color: color-mix(in srgb, var(--clr-bg) 35%, transparent); }
+#menu .menu-line-add { color: var(--clr-primary-pale); border-color: var(--clr-primary-pale); }
+#menu .menu-line-add:hover { color: var(--clr-bg); }
+#menu .menu-line-add.in-cart { color: color-mix(in srgb, var(--clr-bg) 60%, transparent); border-color: transparent; }
+#menu .menu-category:first-of-type { border-top: none; }
+#menu .menu-note { color: var(--clr-bg); max-width: 60ch; }
+
+/* Section after the menu starts on cream again */
+#menu + #cta-banner { padding-top: clamp(4rem, 9vw, 6.5rem); }
+
+#footer {
+  width: auto;
+  max-width: none;
+  padding: 4rem var(--gutter) 6rem;
+  background: var(--clr-dark);
+  border-top: none;
+  color: var(--clr-bg);
+}
+#footer .wordmark { color: var(--clr-primary-pale); }
+#footer .wordmark-sub { color: var(--clr-bg); }
+#footer .wordmark-sub::before,
+#footer .wordmark-sub::after { border-color: color-mix(in srgb, var(--clr-primary-pale) 50%, transparent); }
+#footer .footer-contact { color: var(--clr-bg); }
+#footer .footer-contact a,
+#footer .footer-copy a { border-color: color-mix(in srgb, var(--clr-primary-pale) 50%, transparent); }
+#footer .footer-promise,
+#footer .footer-copy { color: color-mix(in srgb, var(--clr-bg) 60%, transparent); }
+
+/* Order bar in black to match */
+.cart-float { background: var(--clr-dark); }
