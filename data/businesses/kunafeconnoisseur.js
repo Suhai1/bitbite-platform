@@ -20,27 +20,21 @@ export const business = {
   name:     'The Kunafe Connoisseur',
   tagline:  'Crafted for those who truly taste.',
   description:
-    'Authentic kunafe & baklava, handmade with creamy cheese filling ' +
-    'and crowned with crushed pistachios. A tradition you can order today.',
+    'Kunafe and baklava, made by hand and to order. ' +
+    'Kunafe comes baked, or unbaked for you to finish in your own oven.',
   location: 'Port Elizabeth & Uitenhage',
   about: {
-    // Short paragraph shown in the About/Story section
-    heading: 'A dessert with centuries of soul.',
+    // Short note shown beside a photo in the About section
+    heading: 'Made by hand, one tray at a time.',
     body1:
-      'The Kunafe Connoisseur was born from a deep love of Middle Eastern ' +
-      'pastry craftsmanship. We believe kunafe isn\'t just a sweet — ' +
-      'it\'s a centrepiece, a conversation, a memory shared around a table.',
+      'The Kunafe Connoisseur makes kunafe and baklava to order for ' +
+      'families in Port Elizabeth and Uitenhage.',
     body2:
-      'Every tray we prepare follows time-honoured technique: fine kataifi ' +
-      'pastry layered over a luscious cheese filling, soaked in fragrant ' +
-      'syrup, and finished with a generous crown of crushed pistachios.',
-    // Stats shown in the About section grid
-    stats: [
-      { num: '100%', label: 'Handmade'         },
-      { num: '2',    label: 'Cities Served'     },
-      { num: 'Family', label: 'Sized Trays'     },
-      { num: '∞',    label: 'Smiles Guaranteed' },
-    ],
+      'Every tray follows the same method: fine kataifi pastry over a ' +
+      'creamy cheese filling, soaked in syrup and finished with a generous ' +
+      'crown of crushed pistachios.',
+    image:    '/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
+    imageAlt: 'Two large unbaked kunafe trays on a wooden board',
   },
 
   // ── Contact ───────────────────────────────────────
@@ -54,11 +48,11 @@ export const business = {
   // Every component uses var(--clr-primary) etc.
   // Change these to completely retheme the site.
   colors: {
-    primary:      '#8B7340', // Gold — main brand colour
+    primary:      '#8A6A2C', // Gold — rules, headings, buttons (matches the printed menu)
     primaryLight: '#B09A5E', // Lighter gold — hover states
     primaryPale:  '#D4C08A', // Pale gold — text on dark bg
-    background:   '#F5F0E4', // Cream — page background
-    backgroundAlt:'#EDE7D4', // Slightly darker cream — card bg
+    background:   '#F4EEE1', // Cream — page background
+    backgroundAlt:'#EBE3D0', // Slightly darker cream — photo placeholders
     dark:         '#141210', // Near black — hero, menu section
     darkAlt:      '#1E1A15', // Slightly lighter dark — card bg
     text:         '#2C2418', // Dark brown — body text
@@ -84,12 +78,10 @@ export const business = {
   // The component still exists — it just won't render.
   sections: {
     hero:        true,
-    ticker:      true,
     about:       true,
     menu:        true,
     delivery:    true,  // The "Ready to order?" CTA banner
     gallery:     true,
-    ingredients: true,  // The tag cloud section
     visit:       true,  // Hours + ordering info
     footer:      true,
   },
@@ -97,177 +89,88 @@ export const business = {
   // ── Hero ──────────────────────────────────────────
   // Images shown in the full-height hero section.
   hero: {
-    mainImage:    '/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
-    mainAlt:      'Two large unbaked kunafe trays on wooden board',
+    mainImage:    '/images/kunafeconnoisseur/kunafe-baked-slice.jpg',
+    mainAlt:      'Baked kunafe cut into slices, with rose petals and pistachios',
     pipImage:     '/images/kunafeconnoisseur/kunafe-baked-slice.jpg',
     pipAlt:       'Sliced baked kunafe with rose petals',
-    badgeText:    'Handmade\nDaily',
-    eyebrow:      'Port Elizabeth & Uitenhage',
-    ctaPrimary:   'Explore the Menu',
-    ctaSecondary: 'WhatsApp Us',
+    eyebrow:      'Handmade in Port Elizabeth & Uitenhage', // photo caption
+    ctaPrimary:   'See the menu',
+    ctaSecondary: 'Or message us on WhatsApp',
   },
 
-  // ── Ticker ────────────────────────────────────────
-  // Words that scroll across the ticker strip.
-  ticker: [
-    'Authentic Kunafe',
-    'Handmade Daily',
-    'Creamy Cheese Filling',
-    'Crushed Pistachios',
-    'Baked or Unbaked',
-    'Family Trays Available',
-    'Same Day on Request',
-    'PE & Uitenhage',
-  ],
-
   // ── Menu ──────────────────────────────────────────
-  // Menu tabs and items.
-  // Each tab has an id, label, and array of items.
-  // Items have: id, name, desc, price, serves,
-  //             badge, badgeClass, img, imgAlt
+  // Shown as a printed-style price list. Each tab is a
+  // category with its own photo and short intro.
+  // Items: id, name (used in the cart + WhatsApp message),
+  //        price, and optionally:
+  //        group + groupNote — e.g. 'Medium', 'Serves 4–6'
+  //        label — short text shown under the group, e.g. 'Unbaked'
+  //        serves — shown beside ungrouped items
+  // Prices match the printed menu card.
   menu: {
+    intro: 'Everything is made to order. Order a day ahead where you can; same-day requests depend on availability.',
+    note:
+      'Tip: remove the top phyllo, fill with ice cream of your choice and replace the top. ' +
+      'Serve immediately, or freeze until needed.',
     tabs: [
-      { id: 'kunafe',  label: 'Kunafe'  },
-      { id: 'baklava', label: 'Baklava' },
+      {
+        id:     'kunafe',
+        label:  'Kunafe',
+        intro:  'Kataifi pastry over a creamy cheese filling, topped with crushed pistachios. Take it unbaked and bake it fresh at home, or have it baked for you.',
+        img:    '/images/kunafeconnoisseur/kunafe-baked-large.jpg',
+        imgAlt: 'Golden baked kunafe with rose petals and pistachios',
+      },
+      {
+        id:     'baklava',
+        label:  'Baklava',
+        intro:  'Layers of filo, nuts and syrup, cut into generous pieces.',
+        img:    '/images/kunafeconnoisseur/baklava-tray.jpg',
+        imgAlt: 'Full baklava tray with syrup being poured',
+      },
     ],
     items: {
       kunafe: [
-        {
-          id:         'ku-med-unbaked',
-          name:       'Medium Kunafe — Unbaked',
-          desc:       'Our classic kunafe ready to bake at home. Creamy cheese filling layered in golden kataifi pastry, finished with crushed pistachios.',
-          price:      140,
-          serves:     'Serves 4–6',
-          badge:      'Popular',
-          badgeClass: 'badge-popular',
-          img:        '/images/kunafeconnoisseur/kunafe-unbaked-medium.jpg',
-          imgAlt:     'Medium unbaked kunafe trays with branded card',
-        },
-        {
-          id:         'ku-med-baked',
-          name:       'Medium Kunafe — Baked',
-          desc:       'Freshly baked to perfection. Same irresistible cheese filling and pistachio crown, served ready to enjoy.',
-          price:      160,
-          serves:     'Serves 4–6',
-          badge:      'Ready to Eat',
-          badgeClass: 'badge-signature',
-          img:        '/images/kunafeconnoisseur/kunafe-baked-slice.jpg',
-          imgAlt:     'Sliced baked kunafe with rose petals and pistachios',
-        },
-        {
-          id:         'ku-large-unbaked',
-          name:       'Large Kunafe — Unbaked',
-          desc:       'The showstopper for gatherings. A generous family-sized tray you finish in your own oven. Serves 12–16.',
-          price:      300,
-          serves:     'Serves 12–16',
-          badge:      'Family Tray',
-          badgeClass: 'badge-premium',
-          img:        '/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
-          imgAlt:     'Two large unbaked kunafe trays on wooden board',
-        },
-        {
-          id:         'ku-large-baked',
-          name:       'Large Kunafe — Baked',
-          desc:       'Our largest tray, baked golden and ready for your table. The centrepiece every celebration deserves. Serves 12–16.',
-          price:      320,
-          serves:     'Serves 12–16',
-          badge:      'Signature',
-          badgeClass: 'badge-signature',
-          img:        '/images/kunafeconnoisseur/kunafe-baked-large.jpg',
-          imgAlt:     'Golden baked kunafe with rose petals and pistachios',
-        },
+        { id: 'ku-med-unbaked',   name: 'Medium Kunafe — Unbaked', group: 'Medium', groupNote: 'serves 4–6',   label: 'Unbaked', price: 160 },
+        { id: 'ku-med-baked',     name: 'Medium Kunafe — Baked',   group: 'Medium', groupNote: 'serves 4–6',   label: 'Baked',   price: 200 },
+        { id: 'ku-large-unbaked', name: 'Large Kunafe — Unbaked',  group: 'Large',  groupNote: 'serves 12–16', label: 'Unbaked', price: 320 },
+        { id: 'ku-large-baked',   name: 'Large Kunafe — Baked',    group: 'Large',  groupNote: 'serves 12–16', label: 'Baked',   price: 340 },
       ],
       baklava: [
-        {
-          id:         'bak-full',
-          name:       'Baklava Full Tray',
-          desc:       'A complete tray of our handcrafted baklava. Layers of delicate filo pastry, premium nuts, and fragrant honey syrup.',
-          price:      700,
-          serves:     'Full Tray',
-          badge:      'Premium',
-          badgeClass: 'badge-premium',
-          img:        '/images/kunafeconnoisseur/baklava-tray.jpg',
-          imgAlt:     'Full baklava tray with syrup being poured',
-        },
-        {
-          id:         'bak-dozen',
-          name:       'Baklava — 1 Dozen',
-          desc:       'Twelve pieces of our golden, nut-filled baklava. A sweet gift or the perfect addition to your dessert spread.',
-          price:      70,
-          serves:     '12 Pieces',
-          badge:      'Popular',
-          badgeClass: 'badge-popular',
-          img:        '/images/kunafeconnoisseur/baklava-dozen.jpg',
-          imgAlt:     'Baklava dozen pieces in delivery boxes',
-        },
-        {
-          id:         'bak-block',
-          name:       'Baklava Big Blocks',
-          desc:       'Our generously cut baklava blocks — thick, rich, and indulgent. Available individually.',
-          price:      25,
-          serves:     'Per Block',
-          badge:      'Individual',
-          badgeClass: 'badge-signature',
-          img:        '/images/kunafeconnoisseur/baklava-block.jpg',
-          imgAlt:     'Individual baklava block on plate with fork',
-        },
+        { id: 'bak-full',  name: 'Baklava Full Tray',   label: 'Full tray',   price: 900 },
+        { id: 'bak-block', name: 'Baklava Large Piece', label: 'Large piece', price: 30  },
+        // Not on the printed menu card — confirm with the owner.
+        { id: 'bak-dozen', name: 'Baklava — 1 Dozen',   label: 'Dozen',       price: 70  },
       ],
     },
   },
 
   // ── Gallery ───────────────────────────────────────
-  // Photos shown in the gallery strip section.
-  // tall: true makes the image taller in the grid.
+  // A plain row of photos with optional captions.
   gallery: [
-    { src: '/images/kunafeconnoisseur/kunafe-unbaked-large.jpg', alt: 'Two large unbaked kunafe trays', tall: true  },
-    { src: '/images/kunafeconnoisseur/kunafe-baked-large.jpg',   alt: 'Golden baked kunafe',            tall: false },
-    { src: '/images/kunafeconnoisseur/baklava-tray.jpg',         alt: 'Syrup poured over baklava',      tall: false },
-    { src: '/images/kunafeconnoisseur/kunafe-unbaked-medium.jpg',alt: 'Medium kunafe trays',             tall: true  },
-    { src: '/images/kunafeconnoisseur/baklava-block.jpg',        alt: 'Baklava block on plate',         tall: false },
-  ],
-
-  // ── Ingredients / Tag Cloud ───────────────────────
-  // Tags shown in the ingredients section.
-  // size: 'large' makes the tag bigger.
-  // style: 'accent' gives it the brand accent colour.
-  ingredients: [
-    { text: 'Kataifi Pastry',  size: 'large'  },
-    { text: 'Pistachios',      size: 'normal' },
-    { text: 'Rose Syrup',      size: 'normal', style: 'accent' },
-    { text: 'Creamy Cheese',   size: 'large'  },
-    { text: 'Orange Blossom',  size: 'normal' },
-    { text: 'Golden Butter',   size: 'normal', style: 'accent' },
-    { text: 'Walnuts',         size: 'normal' },
-    { text: 'Flaky Filo',      size: 'large'  },
-    { text: 'Honey',           size: 'normal', style: 'accent' },
-    { text: 'Pure Cane Sugar', size: 'normal' },
-    { text: 'Cardamom',        size: 'normal' },
-    { text: 'Love & Craft',    size: 'large'  },
+    { src: '/images/kunafeconnoisseur/kunafe-unbaked-medium.jpg', alt: 'Medium unbaked kunafe trays', caption: 'Medium, unbaked' },
+    { src: '/images/kunafeconnoisseur/baklava-block.jpg',         alt: 'A large piece of baklava on a plate', caption: 'Baklava, large piece' },
+    { src: '/images/kunafeconnoisseur/baklava-dozen.jpg',         alt: 'Baklava boxed for delivery', caption: 'Boxed for collection' },
   ],
 
   // ── Visit / Hours ─────────────────────────────────
   // Ordering steps and hours shown in the Visit section.
   visit: {
-    heading: 'How it works.',
+    heading: 'How to order',
     steps: [
       {
-        icon:  '📱',
-        title: 'WhatsApp First',
+        title: 'Message us',
         body:  'Message us on WhatsApp or call 083 721 2463 to place your order.',
       },
       {
-        icon:  '🕐',
-        title: 'Order in Advance',
+        title: 'Order ahead',
         body:  'We recommend ordering a day ahead. Same-day requests considered based on availability.',
       },
       {
-        icon:  '🚗',
-        title: 'Delivery & Collection',
+        title: 'Delivery or collection',
         body:  'We serve PE and Uitenhage. Arrange delivery or collection when you order.',
       },
       {
-        icon:  '🍽️',
-        title: 'Baked or Unbaked',
+        title: 'Baked or unbaked',
         body:  'Prefer to bake it yourself? We offer unbaked trays for a fresh-from-the-oven experience.',
       },
     ],
@@ -282,8 +185,7 @@ export const business = {
   // ── Delivery CTA Banner ───────────────────────────
   // The "Ready to order?" banner section.
   delivery: {
-    eyebrow: 'Ready to order?',
-    heading: 'Your table deserves the finest.',
+    heading: 'Ready to order?',
     body:
       'We deliver across Port Elizabeth and Uitenhage. Place your order ' +
       'via WhatsApp and we\'ll confirm availability and arrange delivery or collection.',
@@ -293,11 +195,12 @@ export const business = {
   // ── Footer ────────────────────────────────────────
   // Links shown in the footer navigation column.
   footer: {
+    // Shown under the wordmark, as on the printed menu card.
+    promise: ['Handcrafted', 'Freshly prepared', 'Quality ingredients'],
     tagline: 'Authentic Middle Eastern desserts, handcrafted with love in Port Elizabeth.',
     navLinks: [
-      { href: '#about',    label: 'Our Story'    },
+      { href: '#about',    label: 'About'        },
       { href: '#menu',     label: 'Menu'         },
-      { href: '#features', label: 'Ingredients'  },
       { href: '#visit',    label: 'How to Order' },
     ],
   },
@@ -308,7 +211,7 @@ export const business = {
     title:       'The Kunafe Connoisseur — Artisan Middle Eastern Desserts | PE & Uitenhage',
     description: 'Authentic handmade kunafe and baklava in Port Elizabeth and Uitenhage. Family-sized trays, creamy cheese filling, baked or unbaked. Order via WhatsApp.',
     keywords:    'kunafe, kunafa, baklava, Middle Eastern desserts, Port Elizabeth, halaal, handmade',
-    themeColor:  '#8B7340',
+    themeColor:  '#F4EEE1',
     ogImage:     'https://kunafeconnoisseur.vercel.app/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
     url:         'https://kunafeconnoisseur.vercel.app',
   },
