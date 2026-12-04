@@ -138,8 +138,6 @@ export const business = {
       baklava: [
         { id: 'bak-full',  name: 'Baklava Full Tray',   label: 'Full tray',   price: 900 },
         { id: 'bak-block', name: 'Baklava Large Piece', label: 'Large piece', price: 30  },
-        // Not on the printed menu card — confirm with the owner.
-        { id: 'bak-dozen', name: 'Baklava — 1 Dozen',   label: 'Dozen',       price: 70  },
       ],
     },
   },
