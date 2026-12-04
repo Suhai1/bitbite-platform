@@ -11,7 +11,7 @@
 //    Vercel project is deployed for.
 //
 // 2. OWNS ALL SHARED STATE
-//    Cart items, drawer open/closed, active menu tab.
+//    Cart items and drawer open/closed.
 //    These live here because multiple components need
 //    them. Passing them down as props is called
 //    "lifting state up" — a core React pattern.
@@ -37,12 +37,10 @@ import { getBusinessConfig }    from '@/data/businesses';
 // so they can display the right content.
 import Navbar      from '@/components/Navbar';
 import Hero        from '@/components/Hero';
-import Ticker      from '@/components/Ticker';
 import Story       from '@/components/Story';
 import MenuSection from '@/components/MenuSection';
 import Delivery    from '@/components/Delivery';
 import Gallery     from '@/components/Gallery';
-import Ingredients from '@/components/Ingredients';
 import Visit       from '@/components/Visit';
 import Footer      from '@/components/Footer';
 import CartButton  from '@/components/CartButton';
@@ -59,44 +57,48 @@ export default function HomePage() {
   // The cart is an array of objects:
   // [{ id, name, price, qty }, ...]
   //
-  // We initialise it from localStorage so the cart
-  // persists if the customer refreshes the page.
-  // The `typeof window === 'undefined'` check prevents
-  // this from crashing during server-side rendering,
-  // where localStorage doesn't exist.
-  const [cart, setCart] = useState(() => {
-    if (typeof window === 'undefined') return [];
+  // It starts empty on the server and on the first
+  // browser render (so both match), then the saved cart
+  // is loaded from localStorage straight after.
+  const [cart, setCart] = useState([]);
+  const [cartLoaded, setCartLoaded] = useState(false);
+
+  useEffect(() => {
     try {
-      const saved = localStorage.getItem(`${business.id}-cart`);
-      return saved ? JSON.parse(saved) : [];
+      const saved = JSON.parse(localStorage.getItem(`${business.id}-cart`) || '[]');
+      // Refresh names and prices from the current menu, and
+      // drop anything no longer on it, so a cart saved before
+      // a price change never shows the old price.
+      const allItems = Object.values(business.menu.items).flat();
+      const fresh = saved
+        .map(c => {
+          const item = allItems.find(i => i.id === c.id);
+          return item ? { id: item.id, name: item.name, price: item.price, qty: c.qty } : null;
+        })
+        .filter(Boolean);
+      setCart(fresh);
     } catch {
-      return [];
+      setCart([]);
     }
-  });
+    setCartLoaded(true);
+  }, [business]);
 
   // ── DRAWER STATE ────────────────────────────────────
   // Controls whether the cart slide-out drawer is open.
   // true = visible, false = hidden off-screen.
   const [isCartOpen, setIsCartOpen] = useState(false);
 
-  // ── ACTIVE TAB STATE ────────────────────────────────
-  // Which menu tab is selected (e.g. 'kunafe' or 'baklava').
-  // Defaults to the first tab in the business config.
-  const [activeTab, setActiveTab] = useState(
-    business.menu.tabs[0]?.id || 'menu'
-  );
-
   // ── PERSIST CART TO LOCALSTORAGE ────────────────────
   // Every time the cart changes, save it to localStorage.
   // The key includes the business ID so different
   // businesses on the same browser don't share carts.
   useEffect(() => {
+    if (!cartLoaded) return; // don't overwrite the saved cart before it loads
     localStorage.setItem(`${business.id}-cart`, JSON.stringify(cart));
-  }, [cart, business.id]);
+  }, [cart, cartLoaded, business.id]);
 
   // ── SCROLL REVEAL ANIMATIONS ────────────────────────
-  // Watches for elements with .reveal-up, .reveal-left,
-  // .reveal-right classes. When they scroll into view,
+  // Watches for elements with the .reveal-up class. When they scroll into view,
   // adds the .revealed class which triggers the CSS
   // transition defined in globals.css.
   useEffect(() => {
@@ -115,7 +117,7 @@ export default function HomePage() {
     );
 
     const targets = document.querySelectorAll(
-      '.reveal-up, .reveal-left, .reveal-right'
+      '.reveal-up'
     );
     targets.forEach((el) => observer.observe(el));
 
@@ -197,27 +199,21 @@ export default function HomePage() {
           <Hero business={business} />
         )}
 
-        {/* Ticker — scrolling marquee strip */}
-        {sections.ticker && (
-          <Ticker items={business.ticker} />
-        )}
-
         {/* About / Story section */}
         {sections.about && (
           <Story business={business} />
         )}
 
         {/*
-          Menu section — tabs + card grid.
+          Menu section — printed-style price list.
           Receives cart functions as props so
           MenuCard can trigger addToCart.
         */}
         {sections.menu && (
           <MenuSection
             business={business}
-            activeTab={activeTab}
-            setActiveTab={setActiveTab}
             onAddToCart={addToCart}
+            cart={cart}
           />
         )}
 
@@ -229,11 +225,6 @@ export default function HomePage() {
         {/* Photo gallery strip */}
         {sections.gallery && (
           <Gallery business={business} />
-        )}
-
-        {/* Ingredients tag cloud */}
-        {sections.ingredients && (
-          <Ingredients business={business} />
         )}
 
         {/* Visit / hours + ordering info */}
@@ -257,6 +248,7 @@ export default function HomePage() {
       */}
       <CartButton
         totalQty={totalQty}
+        totalPrice={totalPrice}
         onOpen={() => setIsCartOpen(true)}
       />
 

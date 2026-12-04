@@ -164,7 +164,7 @@ export default function CartDrawer({
             onClick={onClose}
             aria-label="Close cart"
           >
-            ✕
+            Close
           </button>
         </div>
 
