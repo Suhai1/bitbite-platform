@@ -27,12 +27,11 @@ export const business = {
     // Short note shown beside a photo in the About section
     heading: 'Made by hand, one tray at a time.',
     body1:
-      'The Kunafe Connoisseur makes kunafe and baklava to order for ' +
-      'families in Port Elizabeth and Uitenhage.',
+      'The Kunafe Connoisseur makes kunafe and baklava to order in ' +
+      'Port Elizabeth and Uitenhage. We cater for any event and supply ' +
+      'eateries and restaurants.',
     body2:
-      'Every tray follows the same method: fine kataifi pastry over a ' +
-      'creamy cheese filling, soaked in syrup and finished with a generous ' +
-      'crown of crushed pistachios.',
+      'Live kunafe stations at your event can also be arranged.',
     image:    '/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
     imageAlt: 'Two large unbaked kunafe trays on a wooden board',
   },
@@ -108,7 +107,7 @@ export const business = {
   //        serves — shown beside ungrouped items
   // Prices match the printed menu card.
   menu: {
-    intro: 'Everything is made to order. Order a day ahead where you can; same-day requests depend on availability.',
+    intro: 'Everything is made to order. We recommend ordering at least a week or two in advance. Same-day requests are considered, but availability is not guaranteed.',
     note:
       'Tip: remove the top phyllo, fill with ice cream of your choice and replace the top. ' +
       'Serve immediately, or freeze until needed.',
@@ -116,14 +115,14 @@ export const business = {
       {
         id:     'kunafe',
         label:  'Kunafe',
-        intro:  'Kataifi pastry over a creamy cheese filling, topped with crushed pistachios. Take it unbaked and bake it fresh at home, or have it baked for you.',
+        intro:  'Fine kataifi pastry over a creamy cheese filling made with loads of mozzarella, soaked in rose and citrus syrup and finished with a generous crown of crushed pistachios. Take it unbaked and bake it at home, or have it baked for you.',
         img:    '/images/kunafeconnoisseur/kunafe-baked-large.jpg',
         imgAlt: 'Golden baked kunafe with rose petals and pistachios',
       },
       {
         id:     'baklava',
         label:  'Baklava',
-        intro:  'Layers of filo, nuts and syrup, cut into generous pieces.',
+        intro:  'Pure pistachios and ground almonds between crisp layers of phyllo pastry. Each sheet is smothered in pure ghee and baked to perfection.',
         img:    '/images/kunafeconnoisseur/baklava-tray.jpg',
         imgAlt: 'Full baklava tray with syrup being poured',
       },
@@ -136,7 +135,7 @@ export const business = {
         { id: 'ku-large-baked',   name: 'Large Kunafe — Baked',    group: 'Large',  groupNote: 'serves 12–16', label: 'Baked',   price: 340 },
       ],
       baklava: [
-        { id: 'bak-full',  name: 'Baklava Full Tray',   label: 'Full tray',   price: 900 },
+        { id: 'bak-full',  name: 'Baklava Full Tray',   label: 'Full tray',   price: 1000 },
         { id: 'bak-block', name: 'Baklava Large Piece', label: 'Large piece', price: 30  },
       ],
     },
@@ -161,11 +160,15 @@ export const business = {
       },
       {
         title: 'Order ahead',
-        body:  'We recommend ordering a day ahead. Same-day requests considered based on availability.',
+        body:  'We recommend ordering at least a week or two in advance. Same-day requests are considered, but availability is not guaranteed.',
       },
       {
         title: 'Delivery or collection',
-        body:  'We serve PE and Uitenhage. Arrange delivery or collection when you order.',
+        body:  'Collection is in Summerstrand. Arrange delivery or collection when you order.',
+      },
+      {
+        title: 'Events and restaurants',
+        body:  'We cater for any event and supply eateries and restaurants. Live kunafe stations can be arranged.',
       },
       {
         title: 'Baked or unbaked',
@@ -207,7 +210,7 @@ export const business = {
   // Meta tags for search engines and social sharing.
   seo: {
     title:       'The Kunafe Connoisseur — Artisan Middle Eastern Desserts | PE & Uitenhage',
-    description: 'Authentic handmade kunafe and baklava in Port Elizabeth and Uitenhage. Family-sized trays, creamy cheese filling, baked or unbaked. Order via WhatsApp.',
+    description: 'Authentic handmade kunafe and baklava in Port Elizabeth and Uitenhage. Catering for events and restaurants, live kunafe stations, baked or unbaked trays. Order via WhatsApp.',
     keywords:    'kunafe, kunafa, baklava, Middle Eastern desserts, Port Elizabeth, halaal, handmade',
     themeColor:  '#F4EEE1',
     ogImage:     'https://kunafeconnoisseur.vercel.app/images/kunafeconnoisseur/kunafe-unbaked-large.jpg',
