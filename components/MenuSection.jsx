@@ -2,82 +2,111 @@
 
 // components/MenuSection.jsx
 // ─────────────────────────────────────────────────────
-// The full menu section — contains the tabs and card grid.
+// The menu, laid out like a printed price list.
 //
-// PROPS:
-//   business     → the full business config object
-//   activeTab    → which tab is currently selected (string)
-//   setActiveTab → function to change the active tab
-//   onAddToCart  → function to add an item to the cart
+// Every category from business.menu.tabs is shown on
+// the page at once (no tabs), each with one photo
+// beside its list. Items render as
+//   "Unbaked ............ R160   Add"
 //
-// WHY "use client"?
-//   This component receives onAddToCart which calls
-//   setCart in page.jsx — a client-side state function.
-//   Any component receiving interactive functions as
-//   props must be a Client Component.
-//
-// HOW TABS WORK:
-//   activeTab is a string matching a tab id in config.
-//   e.g. 'kunafe' or 'baklava'
-//   When a tab is clicked, setActiveTab updates the state
-//   in page.jsx, which re-renders this component with the
-//   new activeTab, which shows the right items.
+// Items can be grouped by size: give items the same
+// `group` (e.g. 'Medium') and an optional `groupNote`
+// (e.g. 'Serves 4–6'). `label` is the short line text
+// shown under the group; `name` is still what goes in
+// the cart and the WhatsApp message.
 // ─────────────────────────────────────────────────────
 
-import MenuTabs from './MenuTabs';
-import MenuCard from './MenuCard';
+import Ornament from './Ornament';
 
-export default function MenuSection({
-  business,
-  activeTab,
-  setActiveTab,
-  onAddToCart,
-}) {
+// Turns a flat item list into [{ group, note, items }].
+// Consecutive items without a group share one untitled group.
+function groupItems(items) {
+  const groups = [];
+  items.forEach(item => {
+    const last = groups[groups.length - 1];
+    if (last && last.group === (item.group || null)) {
+      last.items.push(item);
+    } else {
+      groups.push({ group: item.group || null, note: item.groupNote || null, items: [item] });
+    }
+  });
+  return groups;
+}
 
-  // Get the menu items for the currently active tab.
-  // business.menu.items is an object keyed by tab id:
-  // { kunafe: [...], baklava: [...] }
-  const items = business.menu.items[activeTab] || [];
+function MenuLine({ item, label, onAddToCart, qty }) {
+  return (
+    <li className="menu-line">
+      <span className="menu-line-name">
+        {label}
+        {item.serves && !item.group && <small> {item.serves}</small>}
+      </span>
+      <span className="menu-line-leader" aria-hidden="true" />
+      <span className="menu-line-price">R{item.price}</span>
+      <button
+        className={`menu-line-add${qty ? ' in-cart' : ''}`}
+        onClick={() => onAddToCart(item)}
+        aria-label={`Add ${item.name} to order`}
+      >
+        {qty ? `Added ${qty}` : 'Add'}
+      </button>
+    </li>
+  );
+}
+
+export default function MenuSection({ business, onAddToCart, cart = [] }) {
+  const { tabs, items, intro, note } = business.menu;
+  const qtyFor = (id) => cart.find(c => c.id === id)?.qty || 0;
 
   return (
     <section id="menu">
+      <header className="menu-header reveal-up">
+        <h2 className="section-title section-title-caps">The Menu</h2>
+        <Ornament />
+        {intro && <p className="menu-intro">{intro}</p>}
+      </header>
 
-      <div className="menu-header reveal-up">
-        <p className="section-label">The Menu</p>
-        <h2 className="section-title">Choose your indulgence.</h2>
-        <p className="menu-intro">
-          All items are made to order. Place your order in advance —
-          same-day requests considered depending on availability.
-        </p>
-      </div>
+      {tabs.map((tab, i) => (
+        <div
+          key={tab.id}
+          className={`menu-category reveal-up${i % 2 ? ' flip' : ''}`}
+          id={`menu-${tab.id}`}
+        >
+          {tab.img && (
+            <figure className="menu-category-photo">
+              <img src={tab.img} alt={tab.imgAlt || tab.label} loading="lazy" />
+            </figure>
+          )}
 
-      {/*
-        MenuTabs renders the tab buttons.
-        It receives the tabs array from the business config,
-        the currently active tab, and a function to change it.
-      */}
-      <MenuTabs
-        tabs={business.menu.tabs}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-      />
+          <div className="menu-category-list">
+            <h3 className="menu-category-title">{tab.label}</h3>
+            {tab.intro && <p className="menu-category-intro">{tab.intro}</p>}
 
-      {/*
-        The card grid — one MenuCard per item in the active tab.
-        .map() loops over the items array and returns JSX for each.
-        The `key` prop must be unique — we use item.id.
-      */}
-      <div className="menu-grid">
-        {items.map((item, index) => (
-          <MenuCard
-            key={item.id}
-            item={item}
-            index={index}
-            onAddToCart={onAddToCart}
-          />
-        ))}
-      </div>
+            {groupItems(items[tab.id] || []).map(g => (
+              <div className="menu-group" key={g.group || g.items[0].id}>
+                {g.group && (
+                  <p className="menu-group-title">
+                    {g.group}
+                    {g.note && <span> ({g.note})</span>}
+                  </p>
+                )}
+                <ul>
+                  {g.items.map(item => (
+                    <MenuLine
+                      key={item.id}
+                      item={item}
+                      label={item.label || item.name}
+                      onAddToCart={onAddToCart}
+                      qty={qtyFor(item.id)}
+                    />
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
 
+      {note && <p className="menu-note reveal-up">{note}</p>}
     </section>
   );
 }
