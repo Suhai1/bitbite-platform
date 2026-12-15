@@ -146,7 +146,7 @@ export const business = {
   gallery: [
     { src: '/images/kunafeconnoisseur/kunafe-unbaked-medium.jpg', alt: 'Medium unbaked kunafe trays', caption: 'Medium, unbaked' },
     { src: '/images/kunafeconnoisseur/baklava-block.jpg',         alt: 'A large piece of baklava on a plate', caption: 'Baklava, large piece' },
-    { src: '/images/kunafeconnoisseur/baklava-dozen.jpg',         alt: 'Baklava boxed for delivery', caption: 'Boxed for collection' },
+    { src: '/images/kunafeconnoisseur/baklava-dozen.jpg',         alt: 'Baklava boxed for collection', caption: 'Boxed for collection' },
   ],
 
   // ── Visit / Hours ─────────────────────────────────
@@ -163,8 +163,8 @@ export const business = {
         body:  'We recommend ordering at least a week or two in advance. Same-day requests are considered, but availability is not guaranteed.',
       },
       {
-        title: 'Delivery or collection',
-        body:  'Collection is in Summerstrand. Arrange delivery or collection when you order.',
+        title: 'Collection',
+        body:  'Orders are collected in Summerstrand. We\'ll confirm the collection time when you order.',
       },
       {
         title: 'Events and restaurants',
@@ -186,10 +186,12 @@ export const business = {
   // ── Delivery CTA Banner ───────────────────────────
   // The "Ready to order?" banner section.
   delivery: {
+    // Closing line of the WhatsApp order message (collection only, no delivery)
+    orderClosing: 'Please confirm availability and a collection time. Thank you!',
     heading: 'Ready to order?',
     body:
-      'We deliver across Port Elizabeth and Uitenhage. Place your order ' +
-      'via WhatsApp and we\'ll confirm availability and arrange delivery or collection.',
+      'Place your order via WhatsApp and we\'ll confirm availability ' +
+      'and a collection time. Collection is in Summerstrand.',
     cta: 'Order on WhatsApp',
   },
 

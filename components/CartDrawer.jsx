@@ -105,7 +105,7 @@ export default function CartDrawer({
     if (instructions.trim()) {
       message += `\n\nSpecial instructions: ${instructions.trim()}`;
     }
-    message += `\n\nPlease confirm availability and arrange delivery/collection. Thank you!`;
+    message += `\n\n${business.delivery?.orderClosing || 'Please confirm availability and arrange delivery/collection. Thank you!'}`;
 
     // Open WhatsApp with the pre-filled message
     const url = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent(message)}`;
