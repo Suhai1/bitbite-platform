@@ -15,8 +15,7 @@ export default function Footer({ business }) {
       <Wordmark name={name} className="wordmark-footer" />
       <p className="footer-contact">
         <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noopener noreferrer">{phone}</a>
-        <span aria-hidden="true"> · </span>
-        {location}
+        {location && <><span aria-hidden="true"> · </span>{location}</>}
       </p>
       {footer.promise && (
         <p className="footer-promise">

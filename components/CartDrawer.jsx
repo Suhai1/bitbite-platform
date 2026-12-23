@@ -208,7 +208,7 @@ export default function CartDrawer({
             <textarea
               id="specialInstructions"
               rows={3}
-              placeholder="Any notes? e.g. extra syrup, allergen info…"
+              placeholder={business.cart?.notesPlaceholder || 'Any notes? e.g. extra syrup, allergen info…'}
               value={instructions}
               onChange={(e) => setInstructions(e.target.value)}
             />

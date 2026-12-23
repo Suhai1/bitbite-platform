@@ -19,6 +19,7 @@
 // ─────────────────────────────────────────────────────
 
 import { business as kunafeConnoisseur } from './kunafeconnoisseur';
+import { business as sizzlersFlameGrills } from './sizzlersflamegrills';
 
 // Add new business imports here as you onboard them:
 // import { business as sugarNSpice } from './sugarnspice';
@@ -29,6 +30,7 @@ import { business as kunafeConnoisseur } from './kunafeconnoisseur';
 // environment variable set on Vercel.
 const BUSINESSES = {
   kunafeconnoisseur: kunafeConnoisseur,
+  sizzlersflamegrills: sizzlersFlameGrills,
 
   // Add new businesses here:
   // sugarnspice: sugarNSpice,

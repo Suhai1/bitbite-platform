@@ -385,6 +385,50 @@ button { cursor: pointer; font: inherit; color: inherit; border: none; backgroun
 .menu-line-add:hover { color: var(--clr-text); }
 .menu-line-add.in-cart { color: var(--clr-text-muted); border-color: transparent; }
 
+/* Optional parts of a line: note, sizes and choices */
+.menu-line:has(.menu-line-desc, .menu-line-choices) { flex-wrap: wrap; }
+.menu-line-desc {
+  flex-basis: 100%;
+  margin-top: -0.4rem;
+  font-size: 0.95rem;
+  color: var(--clr-text-muted);
+}
+.menu-line-size {
+  min-width: 4.6rem;
+  min-height: 44px;
+  padding: 0.2rem 0;
+  align-self: center;
+  text-align: center;
+  line-height: 1.25;
+  border-bottom: 1px solid var(--clr-primary);
+}
+.menu-line-size span { display: block; font-size: 0.8rem; }
+.menu-line-size b {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--clr-primary);
+}
+.menu-line-choices {
+  flex-basis: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1.25rem;
+  padding: 0.75rem 0 1rem;
+}
+.menu-line-choices label span { display: block; font-size: 0.85rem; }
+.menu-line-choices select {
+  width: 100%;
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+}
+.menu-line-choices option { color: #111; background: #fff; }
+.menu-line-choices .btn-primary { grid-column: 1 / -1; }
+
 .menu-note {
   max-width: 60ch;
   margin: 1.5rem auto 0;
