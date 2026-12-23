@@ -12,6 +12,19 @@ export default function Hero({ business }) {
   const { hero, description, whatsapp, phone, name } = business;
   const waUrl = `https://wa.me/${whatsapp}`;
 
+  // With a logo image, the logo is the masthead.
+  if (hero.logoImage) {
+    return (
+      <section id="hero" className="hero-logo">
+        <h1><img src={hero.logoImage} alt={name} /></h1>
+        <div className="hero-below">
+          <p className="hero-sub">{description}</p>
+          <a href="#menu" className="btn-primary">{hero.ctaPrimary}</a>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section id="hero">
       <div className="hero-masthead reveal-up">

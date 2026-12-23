@@ -14,9 +14,14 @@
 // (e.g. 'Serves 4–6'). `label` is the short line text
 // shown under the group; `name` is still what goes in
 // the cart and the WhatsApp message.
+//
+// A category without `img` shows as a plain list.
+// `tagline` is a short line under its title, and
+// `layout` is a class for themes to place it with.
 // ─────────────────────────────────────────────────────
 
 import Ornament from './Ornament';
+import MenuLine from './MenuLine';
 
 // Turns a flat item list into [{ group, note, items }].
 // Consecutive items without a group share one untitled group.
@@ -33,29 +38,8 @@ function groupItems(items) {
   return groups;
 }
 
-function MenuLine({ item, label, onAddToCart, qty }) {
-  return (
-    <li className="menu-line">
-      <span className="menu-line-name">
-        {label}
-        {item.serves && !item.group && <small> {item.serves}</small>}
-      </span>
-      <span className="menu-line-leader" aria-hidden="true" />
-      <span className="menu-line-price">R{item.price}</span>
-      <button
-        className={`menu-line-add${qty ? ' in-cart' : ''}`}
-        onClick={() => onAddToCart(item)}
-        aria-label={`Add ${item.name} to order`}
-      >
-        {qty ? `Added ${qty}` : 'Add'}
-      </button>
-    </li>
-  );
-}
-
 export default function MenuSection({ business, onAddToCart, cart = [] }) {
   const { tabs, items, intro, note } = business.menu;
-  const qtyFor = (id) => cart.find(c => c.id === id)?.qty || 0;
 
   return (
     <section id="menu">
@@ -68,7 +52,7 @@ export default function MenuSection({ business, onAddToCart, cart = [] }) {
       {tabs.map((tab, i) => (
         <div
           key={tab.id}
-          className={`menu-category reveal-up${i % 2 ? ' flip' : ''}`}
+          className={`menu-category reveal-up${i % 2 ? ' flip' : ''}${tab.layout ? ` layout-${tab.layout}` : ''}`}
           id={`menu-${tab.id}`}
         >
           {tab.img && (
@@ -79,6 +63,7 @@ export default function MenuSection({ business, onAddToCart, cart = [] }) {
 
           <div className="menu-category-list">
             <h3 className="menu-category-title">{tab.label}</h3>
+            {tab.tagline && <p className="menu-category-tagline">{tab.tagline}</p>}
             {tab.intro && <p className="menu-category-intro">{tab.intro}</p>}
 
             {groupItems(items[tab.id] || []).map(g => (
@@ -94,9 +79,8 @@ export default function MenuSection({ business, onAddToCart, cart = [] }) {
                     <MenuLine
                       key={item.id}
                       item={item}
-                      label={item.label || item.name}
+                      cart={cart}
                       onAddToCart={onAddToCart}
-                      qty={qtyFor(item.id)}
                     />
                   ))}
                 </ul>
