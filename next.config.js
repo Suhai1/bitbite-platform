@@ -10,6 +10,8 @@
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // STATIC_EXPORT=1 builds plain files into out/ for Cloudflare. Vercel builds are unchanged.
+  ...(process.env.STATIC_EXPORT && { output: 'export' }),
   images: {
     remotePatterns: [
       {

@@ -180,8 +180,8 @@ export const business = {
   },
 
   // ── SEO ───────────────────────────────────────────
-  // No `url` yet: layout.jsx uses the Vercel address until there is a domain.
   seo: {
+    url:         'https://sizzlers.bitbite.co.za',
     title:       'Sizzlers Flame Grills | Order on WhatsApp',
     description: 'Flame-grilled rolls, meat plates, family packs and sides. See the menu and send your order on WhatsApp.',
     keywords:    'Sizzlers Flame Grills, flame grill, braai, steak roll, wors roll, meat plates, family meals',
