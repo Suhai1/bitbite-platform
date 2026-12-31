@@ -31,6 +31,7 @@
 
 import { useState, useEffect }  from 'react';
 import { getBusinessConfig }    from '@/data/businesses';
+import { refreshCart }          from '@/lib/menu';
 
 // Import all section components.
 // Each one receives the business config as a prop
@@ -55,7 +56,8 @@ export default function HomePage() {
 
   // ── CART STATE ──────────────────────────────────────
   // The cart is an array of objects:
-  // [{ id, name, price, qty }, ...]
+  // [{ id, itemId, sizeId, picks, name, price, qty }, ...]
+  // Lines are built by buildOrderLine in lib/menu.js.
   //
   // It starts empty on the server and on the first
   // browser render (so both match), then the saved cart
@@ -69,14 +71,7 @@ export default function HomePage() {
       // Refresh names and prices from the current menu, and
       // drop anything no longer on it, so a cart saved before
       // a price change never shows the old price.
-      const allItems = Object.values(business.menu.items).flat();
-      const fresh = saved
-        .map(c => {
-          const item = allItems.find(i => i.id === c.id);
-          return item ? { id: item.id, name: item.name, price: item.price, qty: c.qty } : null;
-        })
-        .filter(Boolean);
-      setCart(fresh);
+      setCart(refreshCart(saved, business.menu));
     } catch {
       setCart([]);
     }
@@ -146,12 +141,7 @@ export default function HomePage() {
         );
       }
       // New item — append to end of cart array.
-      return [...prev, {
-        id:    item.id,
-        name:  item.name,
-        price: item.price,
-        qty:   1,
-      }];
+      return [...prev, { ...item, qty: 1 }];
     });
   }
 

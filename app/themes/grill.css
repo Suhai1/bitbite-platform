@@ -1,0 +1,218 @@
+/* ============================================
+   THEME: grill  (business.theme = 'grill')
+
+   A black menu board with the logo's wood plank.
+   Wood appears in three places: the logo, the
+   family meals band and the order bar. Everything
+   else is black with off-white type.
+   ============================================ */
+
+[data-theme='grill'] {
+  --script: 'Knewave', cursive;
+  /* Wood with a light veil, so black type stays readable */
+  --wood:
+    linear-gradient(rgb(233 208 148 / 0.5), rgb(233 208 148 / 0.5)),
+    url('/images/sizzlersflamegrills/wood.jpg') center / cover #C9A968;
+  --rule-soft: 1px solid color-mix(in srgb, var(--clr-text) 20%, transparent);
+}
+
+/* globals.css uses --clr-bg as the text colour on its black bands */
+[data-theme='grill'] :is(#menu, #footer) { --clr-bg: #F6F1E7; }
+
+/* ── Type ──────────────────────────────────────── */
+[data-theme='grill'] .section-title,
+[data-theme='grill'] .menu-category-title {
+  font-weight: 400;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+[data-theme='grill'] #menu .menu-category-title { color: var(--clr-text); }
+[data-theme='grill'] .btn-primary {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  padding: 0.95rem 1.8rem 0.8rem;
+}
+
+/* ── Navigation ────────────────────────────────── */
+[data-theme='grill'] .nav-inner { max-width: calc(var(--page-w) + 2 * var(--gutter)); }
+[data-theme='grill'] .nav-logo {
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+[data-theme='grill'] .nav-logo span { font-weight: 400; }
+[data-theme='grill'] :is(.nav-links a, .nav-toggle) {
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--clr-text);
+}
+
+/* ── Hero: the logo, edge to edge ──────────────── */
+[data-theme='grill'] #hero {
+  max-width: none;
+  padding: var(--nav-h) 0 0;
+}
+[data-theme='grill'] #hero h1 { line-height: 0; }
+[data-theme='grill'] #hero h1 img {
+  width: 100%;
+  max-height: calc(100svh - var(--nav-h) - 9rem);
+  min-height: 40vw;
+  object-fit: cover;
+}
+[data-theme='grill'] .hero-below {
+  max-width: calc(var(--page-w) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+[data-theme='grill'] .hero-sub {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.5;
+  color: var(--clr-text);
+}
+[data-theme='grill'] .hero-below .btn-primary { flex-shrink: 0; }
+
+/* ── Menu board ────────────────────────────────── */
+[data-theme='grill'] #menu {
+  margin-top: 0;
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 0;
+  display: grid;
+  grid-template-columns:
+    minmax(var(--gutter), 1fr)
+    minmax(0, calc(var(--page-w) / 2 - 2.5rem))
+    5rem
+    minmax(0, calc(var(--page-w) / 2 - 2.5rem))
+    minmax(var(--gutter), 1fr);
+  row-gap: clamp(3.5rem, 7vw, 5.5rem);
+  align-items: start;
+}
+[data-theme='grill'] #menu > * { max-width: none; margin: 0; }
+/* The logo and category names say it already */
+[data-theme='grill'] .menu-header {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-theme='grill'] .menu-category { display: block; padding: 0; border: none; }
+[data-theme='grill'] .layout-left  { grid-column: 2; }
+[data-theme='grill'] .layout-right { grid-column: 4; }
+[data-theme='grill'] .layout-band  { grid-column: 1 / -1; }
+
+[data-theme='grill'] .menu-category-tagline {
+  font-family: var(--script);
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--clr-primary);
+}
+[data-theme='grill'] .menu-group { margin-top: 1rem; }
+/* A plain rule splits off the plates that come with other sides */
+[data-theme='grill'] .menu-group + .menu-group { padding-top: 1rem; border-top: var(--rule-soft); }
+[data-theme='grill'] .menu-group-title { display: none; }
+
+[data-theme='grill'] .menu-line { min-height: 3.1rem; padding: 0.3rem 0; align-items: center; }
+[data-theme='grill'] .menu-line-name {
+  font-size: 1.12rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme='grill'] .menu-line-leader { border: none; min-width: 0; }
+[data-theme='grill'] .menu-line-desc { margin-top: -0.9rem; padding-bottom: 0.4rem; }
+[data-theme='grill'] .menu-line-price { font-weight: 400; font-size: 1.6rem; line-height: 1; padding-top: 0.15rem; }
+[data-theme='grill'] .menu-line-size b { font-weight: 400; font-size: 1.4rem; line-height: 1; }
+[data-theme='grill'] .menu-line-size.in-cart span { color: var(--clr-primary); }
+[data-theme='grill'] .menu-line-add {
+  min-height: 44px;
+  min-width: 4.4rem;
+  text-align: right;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  border: none;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+[data-theme='grill'] #menu .menu-line-add.in-cart { color: var(--clr-text); text-decoration: none; }
+
+/* ── Family meals: black on wood, like the logo ── */
+[data-theme='grill'] #menu .layout-band {
+  --clr-text: #0C0B09;
+  --clr-text-muted: #0C0B09;
+  --clr-primary: #0C0B09;
+  --clr-primary-pale: #0C0B09;
+  --clr-white: #F6F1E7;
+  color: var(--clr-text);
+  padding: clamp(3rem, 6vw, 4.5rem) var(--gutter);
+  background: var(--wood);
+}
+[data-theme='grill'] .layout-band .menu-category-list { max-width: var(--page-w); margin: 0 auto; }
+[data-theme='grill'] .layout-band ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 5rem;
+  align-items: start;
+}
+[data-theme='grill'] .layout-band .menu-line { align-content: start; }
+[data-theme='grill'] .layout-band :is(.menu-line-name, .menu-line-price) {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  line-height: 1;
+}
+[data-theme='grill'] .layout-band .menu-line-desc { margin-top: -0.4rem; font-size: 1.05rem; font-weight: 500; line-height: 1.5; }
+[data-theme='grill'] .layout-band .menu-line-add { font-weight: 600; }
+[data-theme='grill'] .layout-band .btn-primary:hover { color: #0C0B09; }
+
+/* ── How to order ──────────────────────────────── */
+[data-theme='grill'] .visit-grid { padding-top: 0; border: none; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; }
+[data-theme='grill'] .steps li::before { font-weight: 400; font-size: 1.9rem; top: 0; }
+[data-theme='grill'] .steps strong { font-size: 1.12rem; }
+[data-theme='grill'] .contact-lines { flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: 0; font-size: 1.12rem; }
+
+/* ── Footer ────────────────────────────────────── */
+[data-theme='grill'] #footer { padding-top: 3rem; border-top: var(--rule-soft); }
+[data-theme='grill'] .wordmark { font-weight: 400; }
+[data-theme='grill'] .wordmark-footer { font-size: 4rem; }
+[data-theme='grill'] .wordmark-main { letter-spacing: 0.02em; margin: 0; }
+[data-theme='grill'] .wordmark-sub { font-size: 0.43em; letter-spacing: 0.04em; }
+[data-theme='grill'] .wordmark-sub::before,
+[data-theme='grill'] .wordmark-sub::after { display: none; }
+
+/* ── Order bar and drawer ──────────────────────── */
+[data-theme='grill'] .cart-float {
+  background: var(--wood);
+  color: #0C0B09;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  padding: 1.1rem 1.4rem 0.95rem;
+}
+[data-theme='grill'] .cart-overlay { background: rgb(0 0 0 / 0.65); }
+[data-theme='grill'] .cart-header h3 { font-weight: 400; font-size: 2.2rem; letter-spacing: 0.02em; line-height: 1; }
+[data-theme='grill'] :is(.cart-close, .remove-item, .cart-instructions label, .cart-total) {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+[data-theme='grill'] .cart-empty { font-family: var(--font-body); font-style: normal; }
+[data-theme='grill'] .cart-total-amount { font-weight: 400; font-size: 2rem; }
+[data-theme='grill'] .qty-btn { width: 2.4rem; height: 2.4rem; }
+
+/* ── Tablet & mobile ───────────────────────────── */
+@media (max-width: 820px) {
+  [data-theme='grill'] .hero-below { flex-direction: column; align-items: stretch; }
+  [data-theme='grill'] #menu { grid-template-columns: var(--gutter) minmax(0, 1fr) var(--gutter); }
+  [data-theme='grill'] :is(.layout-left, .layout-right) { grid-column: 2; }
+  [data-theme='grill'] .layout-band ul { grid-template-columns: 1fr; }
+  [data-theme='grill'] .visit-grid { grid-template-columns: 1fr; }
+}

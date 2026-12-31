@@ -354,10 +354,10 @@ footer{padding-top:36px}
       <div class="face kunafe"><div><i>The</i><span>Kunafe</span><u>Connoisseur</u></div></div>
       <div class="under"><span><b>The Kunafe Connoisseur</b>Kunafe and baklava, Port Elizabeth</span><span class="go">Visit site</span></div>
     </a>
-    <div class="client">
+    <a class="client" href="https://sizzlers.bitbite.co.za" target="_blank" rel="noopener">
       <div class="face"><img src="img/sizzlers.webp" alt="Sizzlers Flame Grills logo" loading="lazy"></div>
-      <div class="under"><span><b>Sizzlers Flame Grills</b>Rolls, meat plates and family packs</span><span class="go">Opening soon</span></div>
-    </div>
+      <div class="under"><span><b>Sizzlers Flame Grills</b>Rolls, meat plates and family packs</span><span class="go">Visit site</span></div>
+    </a>
     <div class="client">
       <div class="face melt"><span>melt.</span></div>
       <div class="under"><span><b>melt.</b>Brownies in tins</span><span class="go">Opening soon</span></div>

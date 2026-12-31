@@ -21,6 +21,7 @@
 // ─────────────────────────────────────────────────────
 
 import './globals.css';
+import './themes/grill.css';
 import { getBusinessConfig } from '@/data/businesses';
 
 // Next.js reads this and puts the right <meta> tags
@@ -30,7 +31,13 @@ export async function generateMetadata() {
   // Get the business config for this deployment
   const business = getBusinessConfig();
 
+  // Address used to make image links absolute. Falls back to
+  // the Vercel address until the business has its own domain.
+  const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  const siteUrl = business.seo.url || (vercelHost ? `https://${vercelHost}` : 'http://localhost:3000');
+
   return {
+    metadataBase: new URL(siteUrl),
     title:       business.seo.title,
     description: business.seo.description,
     keywords:    business.seo.keywords,
@@ -38,7 +45,7 @@ export async function generateMetadata() {
     openGraph: {
       title:       business.seo.title,
       description: business.seo.description,
-      url:         business.seo.url,
+      url:         siteUrl,
       siteName:    business.name,
       images: [{ url: business.seo.ogImage, width: 1200, height: 630 }],
       type: 'website',
@@ -126,13 +133,14 @@ export default function RootLayout({ children }) {
         */}
         <style dangerouslySetInnerHTML={{ __html: cssVariables }} />
 
-        {/* Emoji favicon — relevant to the business type */}
+        {/* Favicon: the business's own icon file, or an emoji */}
         <link
           rel="icon"
-          href={`data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${business.favicon || '🍽️'}</text></svg>`}
+          href={business.icon || `data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${business.favicon || '🍽️'}</text></svg>`}
         />
       </head>
-      <body>
+      {/* A theme is an optional stylesheet in app/themes */}
+      <body data-theme={business.theme}>
         {/*
           children = everything in app/page.jsx.
           The CSS variables injected above apply to all
