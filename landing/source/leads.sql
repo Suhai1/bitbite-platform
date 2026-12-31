@@ -10,3 +10,8 @@ alter table public.leads enable row level security;
 revoke all on public.leads from anon, authenticated;
 grant insert (phone, consent) on public.leads to anon;
 create policy "website can add a lead" on public.leads for insert to anon with check (true);
+
+-- Lets the daily check-in (.github/workflows/keep-database-awake.yml) ask the database for the time.
+create function public.ping() returns timestamptz language sql stable set search_path = '' as 'select now()';
+revoke all on function public.ping() from public;
+grant execute on function public.ping() to anon;

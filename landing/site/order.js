@@ -3,9 +3,9 @@
   // It fills in every WhatsApp button and the number in the contact section.
   const WHATSAPP = '27717865296';
   const GREETING = "Hi BitBite, I'd like an ordering website for my food business.";
-  // Where opted-in numbers are saved: the Supabase project's URL and public (anon) key.
-  // Run leads.sql there first. While these are empty, no number is saved.
-  const LEADS = { url: '', key: '' };
+  // Where opted-in numbers are saved: the Supabase project's URL and its publishable key,
+  // which is meant to be public: with it, the page can add a number but never read one (see leads.sql).
+  const LEADS = { url: 'https://bxqbxqbaiisjocxlcwyv.supabase.co', key: 'sb_publishable_YLE8ClpeQ5U18AU2IP91Hw_yAb-jWpS' };
   const $ = id => document.getElementById(id);
 
   if (WHATSAPP) {
@@ -43,7 +43,7 @@
     saved = phone;
     fetch(`${LEADS.url}/rest/v1/leads`, {
       method: 'POST', keepalive: true,
-      headers: { apikey: LEADS.key, Authorization: `Bearer ${LEADS.key}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+      headers: { apikey: LEADS.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ phone, consent: $('ok').parentNode.textContent.trim() }),
     }).then(r => { if (!r.ok) saved = ''; }, () => { saved = ''; });
   };

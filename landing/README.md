@@ -19,7 +19,8 @@ The page for bitbite.co.za. It is plain HTML, CSS and JavaScript, separate from 
 
 ## Saving numbers
 
-Numbers are saved only when the visitor ticks the box. Saving is off until both steps are done:
+Numbers are saved only when the visitor ticks the box. They go to the `leads` table in Supabase.
 
-1. Run `source/leads.sql` once in the Supabase SQL editor.
-2. Fill in `LEADS` in `site/order.js` with the project URL and the public anon key. Never use the service_role key.
+- `source/leads.sql` is the setup that was run there. It only needs to run again on a new Supabase project.
+- `LEADS` in `site/order.js` holds the project URL and the publishable key. That key is meant to be public. Never put a secret key there.
+- `.github/workflows/keep-database-awake.yml` checks in once a day, so Supabase doesn't pause the project.
