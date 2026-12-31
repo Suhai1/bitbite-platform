@@ -1,0 +1,26 @@
+# Supabase pauses free projects that aren't used, and nothing is saved while one is paused.
+# This asks the database for the time once a day. If it fails, the database may be paused:
+# resume it at supabase.com, then run this again from the Actions tab.
+name: Keep database awake
+
+on:
+  schedule:
+    - cron: '23 4 * * *' # 06:23 in South Africa
+  workflow_dispatch:
+  pull_request:
+    paths: [.github/workflows/keep-database-awake.yml]
+
+permissions: {}
+
+jobs:
+  check-in:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask the database for the time
+        env:
+          URL: https://bxqbxqbaiisjocxlcwyv.supabase.co
+          KEY: sb_publishable_YLE8ClpeQ5U18AU2IP91Hw_yAb-jWpS # public by design, also in the website
+        run: |
+          curl --fail-with-body --silent --show-error --retry 3 --retry-all-errors --max-time 30 \
+            -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H 'Content-Type: application/json' -d '{}'
